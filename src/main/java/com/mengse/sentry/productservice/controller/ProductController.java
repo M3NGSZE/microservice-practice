@@ -40,7 +40,7 @@ public class ProductController {
 
         return ResponseEntity.ok()
                 .body(ApiResponse.<List<ProductDTO>>builder()
-                        .message("New product has successfully created")
+                        .message("All products has successfully fetched")
                         .status(HttpStatus.OK)
                         .payload(products)
                         .build());
