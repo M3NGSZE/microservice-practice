@@ -1,5 +1,6 @@
 package com.mengse.sentry.orderservice.service.serviceImpl;
 
+import com.mengse.sentry.orderservice.client.InventoryClient;
 import com.mengse.sentry.orderservice.model.dto.OrderDTO;
 import com.mengse.sentry.orderservice.model.entity.Order;
 import com.mengse.sentry.orderservice.model.request.OrderRequest;
@@ -17,9 +18,18 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
+    private final InventoryClient inventoryClient;
 
     @Override
     public OrderDTO createOrder(OrderRequest orderRequest) {
+
+        // 1. using mockito
+        // 2. use wiremock
+        Boolean inStock = inventoryClient.isInStock(orderRequest.getSkuCode(), orderRequest.getQuantity());
+
+        if (!inStock) {
+            throw new RuntimeException("Product with SkuCode " + orderRequest.getSkuCode() + " is not in stock");
+        }
 
         Order order = orderRequestToOrder(orderRequest);
 
