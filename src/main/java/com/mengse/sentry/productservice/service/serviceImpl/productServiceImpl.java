@@ -43,7 +43,6 @@ public class productServiceImpl implements ProductService {
                 .productName(newProduct.getProductName())
                 .description(newProduct.getDescription())
                 .price(newProduct.getPrice())
-                .quantity(newProduct.getQuantity())
                 .build();
 
         productDTO.setCreatedAt(newProduct.getCreatedAt());
@@ -57,7 +56,6 @@ public class productServiceImpl implements ProductService {
                 .productName(request.getProductName())
                 .description(request.getDescription())
                 .price(request.getPrice())
-                .quantity(request.getQuantity())
                 .build();
 
         product.setCreatedAt(LocalDateTime.now());
