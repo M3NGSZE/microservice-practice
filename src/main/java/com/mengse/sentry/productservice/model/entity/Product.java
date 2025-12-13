@@ -27,5 +27,4 @@ public class Product extends BaseEntity {
     private String description;
 
     private BigDecimal price;
-
 }

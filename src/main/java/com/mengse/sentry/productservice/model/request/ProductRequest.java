@@ -11,6 +11,4 @@ public class ProductRequest {
     private String description;
 
     private BigDecimal price;
-
-    private Double quantity;
 }
