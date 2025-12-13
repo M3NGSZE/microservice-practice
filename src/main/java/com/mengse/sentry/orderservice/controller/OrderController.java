@@ -36,7 +36,7 @@ public class OrderController {
     @PostMapping
     public ResponseEntity<ApiResponse<List<OrderDTO>>> createProduct() {
 
-        List<OrderDTO> products = orderService.findAllProducts();
+        List<OrderDTO> products = orderService.findAllOrder();
 
         return ResponseEntity.ok()
                 .body(ApiResponse.<List<OrderDTO>>builder()

@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,42 +20,51 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderDTO createOrder(OrderRequest orderRequest) {
-        return null;
+
+        Order order = orderRequestToOrder(orderRequest);
+
+        Order savedOrder = orderRepository.save(order);
+
+        return orderToOrderDTO(savedOrder);
     }
 
     @Override
-    public List<OrderDTO> findAllProducts() {
-        return List.of();
+    public List<OrderDTO> findAllOrder() {
+
+        return orderRepository.findAll()
+                .stream()
+                .map(this::orderToOrderDTO)
+                .collect(Collectors.toList());
     }
 
 
-//    private OrderDTO productToProductDTO(Order newProduct) {
-//
-//        OrderDTO productDTO = OrderDTO.builder()
-//                .productId(newProduct.getProductId())
-//                .productName(newProduct.getProductName())
-//                .description(newProduct.getDescription())
-//                .price(newProduct.getPrice())
-//                .quantity(newProduct.getQuantity())
-//                .build();
-//
-//        productDTO.setCreatedAt(newProduct.getCreatedAt());
-//        productDTO.setUpdatedAt(newProduct.getUpdatedAt());
-//
-//        return productDTO;
-//    }
-//
-//    private Product productDTOToProduct(ProductRequest request) {
-//        Product product = Product.builder()
-//                .productName(request.getProductName())
-//                .description(request.getDescription())
-//                .price(request.getPrice())
-//                .quantity(request.getQuantity())
-//                .build();
-//
-//        product.setCreatedAt(LocalDateTime.now());
-//        product.setUpdatedAt(LocalDateTime.now());
-//
-//        return product;
-//    }
+    private OrderDTO orderToOrderDTO(Order newOrder) {
+
+        OrderDTO orderDTO = OrderDTO.builder()
+                .orderId(newOrder.getOrderId())
+                .orderNumber(newOrder.getOrderNumber())
+                .skuCode(newOrder.getSkuCode())
+                .price(newOrder.getPrice())
+                .quantity(newOrder.getQuantity())
+                .build();
+
+        orderDTO.setCreatedAt(newOrder.getCreatedAt());
+        orderDTO.setUpdatedAt(newOrder.getUpdatedAt());
+
+        return orderDTO;
+    }
+
+    private Order orderRequestToOrder(OrderRequest request) {
+        Order order = Order.builder()
+                .orderNumber(UUID.randomUUID().toString())
+                .skuCode(request.getSkuCode())
+                .price(request.getPrice())
+                .quantity(request.getQuantity())
+                .build();
+
+        order.setCreatedAt(LocalDateTime.now());
+        order.setUpdatedAt(LocalDateTime.now());
+
+        return order;
+    }
 }

@@ -8,5 +8,5 @@ import java.util.List;
 public interface OrderService {
     OrderDTO createOrder(OrderRequest orderRequest);
 
-    List<OrderDTO> findAllProducts();
+    List<OrderDTO> findAllOrder();
 }
