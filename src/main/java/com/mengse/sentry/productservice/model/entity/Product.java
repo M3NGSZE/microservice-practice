@@ -28,5 +28,4 @@ public class Product extends BaseEntity {
 
     private BigDecimal price;
 
-    private Double quantity;
 }
